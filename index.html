@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rihanna Inspired Jewelry Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid #222;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+    }
+
+    .nav-link {
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+    }
+
+    main {
+      padding-top: 80px;
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 40px;
+      background: radial-gradient(circle at top, #333 0, #050505 55%);
+    }
+
+    .hero-inner {
+      max-width: 720px;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 11px;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      opacity: 0.8;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid #fff;
+      padding: 10px 22px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .hero-cta span.icon {
+      font-size: 14px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 12px;
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 13px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: #0b0b0b;
+      border: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-image-wrapper {
+      position: relative;
+      padding-top: 120%;
+      overflow: hidden;
+    }
+
+    .card-image-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.7;
+    }
+
+    .card-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .card-text {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .card-tagline {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      padding: 24px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.7;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 100px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo">RIHANNA INSPIRED</div>
+        <a href="#sets" class="nav-link">Jewelry</a>
+        <a href="#about" class="nav-link">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="#signup" class="nav-link">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-kicker">Exclusive pieces</div>
+        <h1 class="hero-title">Statement Jewelry Sets</h1>
+        <p class="hero-subtitle">
+          Three curated looks inspired by bold, modern glamour—silver, gold, and vintage‑coin vibes that elevate any outfit.
+        </p>
+        <button class="hero-cta" onclick="document.getElementById('sets').scrollIntoView({behavior:'smooth'})">
+          <span class="icon">↓</span>
+          <span>Explore the sets</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Jewelry Sets -->
+    <section id="sets" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Jewelry sets</h2>
+        <p class="section-subtitle">Three looks. Infinite ways to shine.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Set 1 -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <img src="https://chatgpt.com/backend-api/estuary/content?id=file_000000006308722f89925104245ac3c5&ts=492758&p=fs&cid=1&sig=c7489320be513374eaeb880b6fc8867b8c58ff3c40f0c30019fb8af83bff786f&v=0"
+                 alt="Silver drop earrings with stones and circular pendant" />
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">✨ Set 1</div>
+            <h3 class="card-title">Silver Drop Earrings</h3>
+            <p class="card-text">
+              Elegant and versatile, these silver drop earrings feature a row of sparkling stones paired with a smooth
+              circular pendant. The design adds just the right amount of shine, making them perfect for both everyday
+              wear and special occasions.
+            </p>
+            <p class="card-tagline">
+              Simple, modern, and easy to style.
+            </p>
+          </div>
+        </article>
+
+        <!-- Set 2 -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <img src="https://chatgpt.com/backend-api/estuary/content?id=file_000000009d20722f9d13fc3a1c70d95f&ts=492758&p=fs&cid=1&sig=b84489ec79bed5010614c3a4ff4033ff427e3911226a4b86e2be62530d313bdd&v=0"
+                 alt="Gold wing earrings with feather texture and crystal accent" />
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">🔥 Set 2</div>
+            <h3 class="card-title">Gold Wing Earrings</h3>
+            <p class="card-text">
+              These gold-tone wing earrings bring a bold and stylish touch to any outfit. With detailed feather
+              textures and a small crystal accent, they stand out without being too heavy.
+            </p>
+            <p class="card-tagline">
+              Great for adding a unique statement to your look.
+            </p>
+          </div>
+        </article>
+
+        <!-- Set 3 -->
+        <article class="card">
+          <div class="card-image-wrapper">
+            <img src="https://chatgpt.com/backend-api/estuary/content?id=file_00000000a7ac722f849a4d9d3fa06e52&ts=492758&p=fs&cid=1&sig=de48ef87a4935e8b5b532015e960666bcdf1d7a5f6566e94a90fc6bf53186452&v=0"
+                 alt="Coin necklace and earrings set with green beads" />
+          </div>
+          <div class="card-body">
+            <div class="card-kicker">👑 Set 3</div>
+            <h3 class="card-title">Coin Necklace & Earrings</h3>
+            <p class="card-text">
+              This matching set includes a gold-tone necklace and earrings with coin-style pendants and deep green
+              beads. Inspired by vintage designs, it gives a slightly classic, slightly trendy vibe.
+            </p>
+            <p class="card-tagline">
+              Perfect for dressing up casual outfits or completing a coordinated look.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About / Sign up (simple placeholders) -->
+    <section id="about" class="section">
+      <div class="section-header">
+        <h2 class="section-title">About the collection</h2>
+        <p class="section-subtitle">A nod to iconic style and modern edge.</p>
+      </div>
+      <p style="max-width: 640px; font-size: 13px; opacity: 0.85;">
+        This conceptual page is inspired by bold, editorial layouts—clean lines, strong typography, and a focus on
+        statement pieces. Each set is designed to feel like a moment: subtle shine, fearless gold, and vintage‑inspired
+        coins that pull a whole look together.
+      </p>
+    </section>
+
+    <section id="signup" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Sign up</h2>
+        <p class="section-subtitle">Be the first to know.</p>
+      </div>
+      <form style="max-width: 420px; display: flex; flex-direction: column; gap: 10px;">
+        <input type="email" placeholder="Email address"
+               style="padding: 10px 12px; border-radius: 0; border: 1px solid #444; background:#050505; color:#fff; font-size:13px;" />
+        <button type="submit"
+                style="padding: 10px 12px; border: 1px solid #fff; background:#fff; color:#000; font-size:11px; text-transform:uppercase; letter-spacing:0.16em; cursor:pointer;">
+          Join the list
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 – Concept jewelry page</span>
+      <span>Inspired by editorial layouts & bold icons</span>
+    </div>
+  </footer>
+</body>
+</html>
